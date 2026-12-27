@@ -42,6 +42,12 @@ A developer agent does not start work until the brief is approved. It does not m
 7. **Review.** The orchestrator checks each pull request against the brief, the invariants, the tests, and the evidence. Gaps go back to the developer agent.
 8. **Close the loop.** After merge, the Friday backlog job moves the feature from `current/` to `implemented/`. The orchestrator checks that the docs match what shipped.
 
+## Stories page and stories context
+
+- The backlog page on the docs site lists the stories in `docs/backlog/current/`, `implemented/`, and `rejected/`. The table is generated from those feature files when the site is built, so it updates when a story is added, moved, or edited. Nobody maintains that table by hand.
+- `docs/backlog/stories-context.md` is the one committed context file of stories. It lists each story's id, name, folder, status, and components. It is generated from the feature files by `python3 scripts/stories_context.py`, a deterministic script, not rewritten by an agent. The docs build fails if it is out of date, so refresh it in the same change that adds, moves, or edits a story.
+- Agents planning or suggesting new stories must read `docs/backlog/stories-context.md` first. They must not propose a feature that is already listed there, including implemented and rejected stories. Do not add a second context file of stories.
+
 ## Testing
 
 Every feature brief names the tests before work starts.
@@ -51,6 +57,8 @@ Every feature brief names the tests before work starts.
 - For `study-shield-backend`, `./gradlew :ss-modulith:test`.
 - For a change that crosses mobile and TV, a check that the command and the result still agree, including `kidName`.
 - The pull request description lists what was run and the result. A failing test blocks review.
+- **Coverage must not decrease.** A new feature or code change must not lower code coverage compared with `main`. This applies to `study-shield` (mobile and TV), `study-shield-backend`, and `study-shield-backend-admin`. The metric is JaCoCo line coverage. On a pull request, CI measures the pull request and the base branch and fails the coverage check if line coverage goes down.
+- **Pull requests include coverage information.** The coverage check posts or updates a comment on the pull request with line coverage for the pull request, line coverage on the base, the change, whether the check passed, and a summary of the test results. A module with no tests is reported as having no tests, not given an invented baseline.
 
 ## Evidence
 
