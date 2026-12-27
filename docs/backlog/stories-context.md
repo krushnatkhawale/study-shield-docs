@@ -10,7 +10,7 @@ Refresh after a story is added, moved, or edited:
 
 The docs build fails when this file is out of date with the feature files.
 
-Totals: current 6, implemented 7, rejected 3.
+Totals: current 7, implemented 7, rejected 3.
 
 | Folder | Id | Legacy | Name | Status | Review | Components |
 |--------|----|--------|------|--------|--------|------------|
@@ -20,6 +20,7 @@ Totals: current 6, implemented 7, rejected 3.
 | current | FEAT-1793562293589 |  | Parent login must not write the question bank | Backlog |  | study-shield (mobile); study-shield-backend |
 | current | FEAT-1793562293592 |  | Prod profile hides API docs and health details | Backlog |  | study-shield-backend |
 | current | FEAT-1793562293595 |  | Admin boot must not alter the product database | Backlog |  | study-shield-backend-admin |
+| current | FEAT-1798401065229 |  | Record important mobile and TV flows as screen evidence | Backlog |  | study-shield (mobile, tv) |
 | implemented | FEAT-1793475593389 | SS-REL-01 | The result always lands on the right kid | Implemented |  | study-shield (mobile, tv) |
 | implemented | FEAT-1793475593390 | SS-BIZ-03 | School-syllabus trust without a brochure | Implemented |  | study-shield (mobile) |
 | implemented | FEAT-1793475593391 | SS-EXP-04 | Performance in plain words, not charts-first | Implemented |  | study-shield (mobile) |
