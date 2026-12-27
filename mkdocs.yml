@@ -62,3 +62,4 @@ nav:
       - Question bank process & rules: decisions/question-bank-guide.md
       - Decision log (ADR): decisions/adr-log.md
       - Diagramming standard: decisions/diagramming-standard.md
+      - Delivery guide: decisions/delivery-guide.md

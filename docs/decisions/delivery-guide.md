@@ -1,0 +1,98 @@
+# StudyShield delivery guide
+
+`study-shield-docs` on `main` is the source of truth for product vision, architecture, the backlog, and how work is delivered. An enhancement asked for in any repo is thought through here first, across every StudyShield repo, before anyone implements it.
+
+## Repos
+
+| Repo | Role in delivery |
+|------|------------------|
+| `study-shield-docs` | Source of truth. Holds the feature brief, evidence links, and release notes. |
+| `study-shield` | Android mobile (parent) and TV (kid). |
+| `study-shield-backend` | Spring Boot modulith API. |
+| `study-shield-backend-admin` | Vaadin admin console. |
+| `open-school` | A separate product. Not part of normal StudyShield delivery. See Open-School below. |
+| `my-private-digital-school` | Companion to Open-School. Same boundary. |
+
+## Who does what
+
+| Who | Responsibility |
+|-----|----------------|
+| Krushnat | Asks for the enhancement, approves the brief, approves merges, and decides when a major point has been reached. |
+| Orchestrator (Jarvis) | Intake, vision and invariant check, cross-repo impact, the feature brief, coordination, review against the brief, and the release checklist. |
+| Mobile and TV developer agent | Implements only the `study-shield` part of an approved brief, including tests and screen-flow notes. |
+| Backend developer agent | Implements only the `study-shield-backend` part of an approved brief, including tests. |
+| Admin developer agent | Implements only the `study-shield-backend-admin` part of an approved brief, including tests. |
+
+A developer agent does not start work until the brief is approved. It does not merge. It does not move a feature file to `implemented/` or set `review`.
+
+## How an enhancement moves
+
+1. **Intake.** Restate the ask, the persona, and what done looks like. If the ask is unclear, ask before planning.
+2. **Vision and invariants.** Read the architecture, the backlog index, and `docs/backlog/llm-brief.md` on `main`. Flag conflicts before planning code. The standing invariants include:
+   - The TV has no HTTP client and does not call the backend.
+   - The mobile app is the hub. Quiz data and results travel between mobile and TV on the local network.
+   - `InterruptionCommand` and `QuizResultMessage` exist in both the mobile and TV modules. A new field is added to both.
+   - The parent initiates. The kid only plays. No menus, login, or browsing on the TV.
+   - Results are attributed by `kidName`.
+   - Do not implement a rejected feature.
+3. **Cross-repo impact.** For each StudyShield repo, say whether it changes, and name the contract that ties it to the others. Note any Open-School integration point without scheduling Open-School work.
+4. **Feature brief.** Write one `FEAT-<id>` file in the existing format: user story, components, technical context, acceptance with a success case and a failure case, API or data contract impact, and testing requirements. Add the sections below for testing evidence and release impact. Krushnat reviews the brief before implementation.
+5. **Delivery.** Each affected code repo gets a branch `FEAT-<id>-<slug>` and a pull request titled `FEAT-<id>: <feature name>`. Docs changes for the same feature use the same branch name and commit subject. Pull requests stay open until Krushnat asks to merge.
+6. **Test and evidence.** See below. A feature is not ready for review without test results and evidence.
+7. **Review.** The orchestrator checks each pull request against the brief, the invariants, the tests, and the evidence. Gaps go back to the developer agent.
+8. **Close the loop.** After merge, the Friday backlog job moves the feature from `current/` to `implemented/`. The orchestrator checks that the docs match what shipped.
+
+## Testing
+
+Every feature brief names the tests before work starts.
+
+- Unit or slice tests for the changed behavior, including the failure case in the brief.
+- For `study-shield`, the relevant mobile or TV checks, and an update to `SCREEN_FLOWS_MOBILE.md` or `SCREEN_FLOWS_TV.md` when the UI changes.
+- For `study-shield-backend`, `./gradlew :ss-modulith:test`.
+- For a change that crosses mobile and TV, a check that the command and the result still agree, including `kidName`.
+- The pull request description lists what was run and the result. A failing test blocks review.
+
+## Evidence
+
+Each delivered feature includes evidence that the behavior works, attached to the pull request or linked from it.
+
+- Preferred: a small GIF of the feature in use.
+- Otherwise: a short, lightweight video.
+- For a backend or admin change with no useful screen, evidence can be the test output plus a short recording or screenshot of the request and response, or of the admin screen.
+- Evidence shows the success case. If the brief has a visible failure case, include that too when it is practical.
+- Keep the file small enough to attach to a pull request. Do not use evidence as a substitute for the tests.
+
+## Releases and tags
+
+None of `study-shield`, `study-shield-backend`, `study-shield-backend-admin`, or `study-shield-docs` has a tag or a GitHub release yet. The first major point therefore starts the shared version line.
+
+A major point is a milestone Krushnat names, such as a slice that is ready to ship together. It is not every merged feature.
+
+When a major point is reached:
+
+1. Krushnat confirms that this is a major point and names the version, for example `v0.1.0`.
+2. The orchestrator lists what is included, from the merged features since the previous tag, and checks that each included feature has tests and evidence.
+3. These repos are released and tagged together, with the same version:
+   - `study-shield`
+   - `study-shield-backend`
+   - `study-shield-backend-admin`
+   - `study-shield-docs`
+4. Each tag points at the commit on `main` that belongs to that release. Each GitHub release uses the same version and notes which features are included, plus links to the evidence.
+5. `study-shield-docs` records the release: the version, the date, the commit in each repo, and the features included.
+6. Nothing is tagged or released until Krushnat approves that release.
+
+Open-School is not tagged as part of a StudyShield release unless Krushnat says that release includes an Open-School integration.
+
+## Open-School
+
+Open-School is a different project. It may connect to or be integrated into the StudyShield apps later.
+
+- Do not add Open-School to a StudyShield feature unless the ask says so.
+- When an enhancement changes a contract, account model, content model, or API that a later integration could depend on, the brief gets an **Open-School note**: what might need to stay compatible, or "none".
+- Keep Open-School's own docs and backlog separate from the StudyShield queue.
+
+## What this guide does not decide
+
+- The exact first version number.
+- Whether developer agents are created now, and how they will be allowed to push branches.
+- Where evidence files are stored if a pull request cannot hold them.
