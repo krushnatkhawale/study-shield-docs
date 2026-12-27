@@ -19,28 +19,15 @@ Kid (TV) · Parent (mobile) · Second adult / shared phone · Content author · 
 
 On a feature file, `status` is Backlog, In Progress, or Implemented. `review` is empty, or Reject. A human is the only one who sets Reject.
 
-## Live files (2026-11-02)
+## Stories
 
 One file is one feature. The id is the filename. `legacy_id` is the old SS card, kept so a search still finds it. Components are the repos to open for that feature. For study-shield, mobile and tv name the Gradle module. The Friday job counts files in `current/`. It does not read this table.
 
-| Folder | Id | Legacy | Name | Components |
-|--------|----|--------|------|------------|
-| current | [FEAT-1793560481378](current/FEAT-1793560481378.md) |  | Quiz Setup Select sends that quiz | study-shield (mobile) |
-| current | [FEAT-1793560481379](current/FEAT-1793560481379.md) |  | Prod boot validates the profile schema | study-shield-backend |
-| current | [FEAT-1793560481380](current/FEAT-1793560481380.md) |  | Reject a user email that is not an email | study-shield-backend |
-| current | [FEAT-1793562293589](current/FEAT-1793562293589.md) |  | Parent login must not write the question bank | study-shield (mobile); study-shield-backend |
-| current | [FEAT-1793562293592](current/FEAT-1793562293592.md) |  | Prod profile hides API docs and health details | study-shield-backend |
-| current | [FEAT-1793562293595](current/FEAT-1793562293595.md) |  | Admin boot must not alter the product database | study-shield-backend-admin |
-| implemented | [FEAT-1793475593389](implemented/FEAT-1793475593389.md) | SS-REL-01 | The result always lands on the right kid | study-shield (mobile, tv) |
-| implemented | [FEAT-1793475593390](implemented/FEAT-1793475593390.md) | SS-BIZ-03 | School-syllabus trust without a brochure | study-shield (mobile) |
-| implemented | [FEAT-1793475593391](implemented/FEAT-1793475593391.md) | SS-EXP-04 | Performance in plain words, not charts-first | study-shield (mobile) |
-| implemented | [FEAT-1793475593392](implemented/FEAT-1793475593392.md) | SS-EXP-05 | Hide engineering words | study-shield (mobile, tv) |
-| implemented | [FEAT-1793475593393](implemented/FEAT-1793475593393.md) | SS-EXP-06 | Pick the child by age and photo, not board jargon | study-shield (mobile) |
-| implemented | [FEAT-1793475593394](implemented/FEAT-1793475593394.md) | SS-EXP-07 | Voice walkthrough for setup | study-shield (mobile) |
-| implemented | [FEAT-1793475593395](implemented/FEAT-1793475593395.md) | SS-EXP-08 | One-tap play again for the same child | study-shield (mobile) |
-| rejected | [FEAT-1793475593396](rejected/FEAT-1793475593396.md) | SS-EXP-01 | Three steps to first quiz | study-shield (mobile) |
-| rejected | [FEAT-1793475593397](rejected/FEAT-1793475593397.md) | SS-EXP-02 | Pair the TV without typing an IP | study-shield (mobile, tv) |
-| rejected | [FEAT-1793475593398](rejected/FEAT-1793475593398.md) | SS-EXP-03 | App speaks the parent's language | study-shield (mobile) |
+The table below is generated from the feature files in `current/`, `implemented/`, and `rejected/` every time the site is built. Adding a story, moving it to implemented or rejected, or editing it updates this page on the next build. Do not edit the table by hand.
+
+The compact list of the same stories is committed in [stories-context.md](stories-context.md). It is refreshed with `python3 scripts/stories_context.py`, and the docs build fails if it is out of date. Agents planning new stories read that file first and do not propose a feature already listed there, including implemented and rejected stories.
+
+<!-- stories-table -->
 
 ## Suggested next slice
 
