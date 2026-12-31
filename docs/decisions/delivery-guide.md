@@ -60,6 +60,9 @@ Every feature brief names the tests before work starts.
 - For `study-shield`, the relevant mobile or TV checks, and an update to `SCREEN_FLOWS_MOBILE.md` or `SCREEN_FLOWS_TV.md` when the UI changes.
 - For `study-shield-backend`, `./gradlew :ss-modulith:test`.
 - For a change that crosses mobile and TV, a check that the command and the result still agree, including `kidName`.
+- For `study-shield`, both gates run for mobile and TV ([FEAT-1798401065229](../backlog/implemented/FEAT-1798401065229.md)):
+  - **Fast gate, on every push:** `./gradlew testDebugUnitTest`, including unit tests and Robolectric Compose behavior tests, and `./gradlew validateDebugScreenshotTest`.
+  - **Heavy gate, on pull requests only:** instrumented tests on separate mobile and TV emulators, because both apps share applicationId `com.kaushalya.interrupter`. The emulators start in parallel. The job limit is 20 minutes and the script budget is 1080 seconds.
 - The pull request description lists what was run and the result. A failing test blocks review.
 - **Coverage must not decrease.** A new feature or code change must not lower code coverage compared with `main`. This applies to `study-shield` (mobile and TV), `study-shield-backend`, and `study-shield-backend-admin`. The metric is JaCoCo line coverage. On a pull request, CI measures the pull request and the base branch and fails the coverage check if line coverage goes down.
 - **Pull requests include coverage information.** The coverage check posts or updates a comment on the pull request with line coverage for the pull request, line coverage on the base, the change, whether the check passed, and a summary of the test results. A module with no tests is reported as having no tests, not given an invented baseline.
@@ -69,13 +72,16 @@ Every feature brief names the tests before work starts.
 Each delivered feature includes visual evidence that the behavior works, attached to the pull request or linked from it. A written summary in the pull request description is not that evidence.
 
 - The evidence shows a before and after, or it highlights what is new.
-- Preferred: a small GIF of the feature in use.
-- Otherwise: a short, lightweight video, or screenshots of the changed behavior.
+- The form depends on the app type:
+  - Web apps with a UI: Playwright videos.
+  - Backend apps: screenshots of the tested steps.
+  - TV and mobile apps: screenshots. A GIF or video is not required.
+- For other changes, such as documentation: screenshots of the changed pages, before and after.
 - For a backend or admin change with no useful screen, attach the test output or a screenshot of the request and response, and mark the before and after or the new result.
 - Evidence shows the success case. If the brief has a visible failure case, include that too when it is practical.
 - Keep the file small enough to attach to a pull request. Do not use evidence as a substitute for the tests.
 - A pull request is not ready for review until that visual evidence is on it.
-- Recorded Android emulator runs stay later, under FEAT-1798401065229. Until then, use a screenshot, GIF, or short recording that can be captured without that emulator setup.
+- For mobile and TV, the feature brief names the important flows. Select those flows in `study-shield/.github/screen-evidence/flows.json`, and attach or link the heavy gate's screenshots for each app the flow needs. See [mobile & TV screen evidence](../per-repo/mobile-tv.md#ci-and-screen-evidence). If a required screenshot is missing, the pull request says so and is not ready for review.
 
 ## Token use
 

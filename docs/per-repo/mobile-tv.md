@@ -16,6 +16,24 @@ cd REPOS/study-shield
 ./gradlew :mobile:assembleDebug :tv:assembleDebug
 ```
 
+## CI and screen evidence
+
+Added by [FEAT-1798401065229](../backlog/implemented/FEAT-1798401065229.md) in [study-shield pull request #7](https://github.com/krushnatkhawale/study-shield/pull/7). The workflow is `study-shield/.github/workflows/ci.yml`.
+
+| Gate | When | What runs |
+|------|------|-----------|
+| Fast gate | Every push | `./gradlew testDebugUnitTest` and `./gradlew validateDebugScreenshotTest`, for mobile and TV, plus the screen evidence script tests |
+| Heavy gate | Pull requests only | `python3 -u .github/screen-evidence/parallel_heavy.py --out build/screen-evidence-input --build`, on separate mobile and TV emulators started in parallel. Job limit 20 minutes; script budget 1080 seconds |
+
+The heavy gate logs when each emulator is waiting to start, when each has started, and when the tests started. Both apps keep applicationId `com.kaushalya.interrupter`.
+
+To capture evidence for a change, name the important flows in its brief and select them in `study-shield/.github/screen-evidence/flows.json`. The `screen-evidence` artifact contains screenshots labeled by flow, app, and commit, and a report of missing evidence. Attach or link those screenshots in the pull request.
+
+- In CI, the test harness relays the `quiz-send-play-return` quiz between the emulators. It is not a direct product LAN socket. The TV answers only with D-pad presses and returns the result for `kidName` to mobile.
+- System UI and system-process "isn't responding" dialogs are dismissed with Wait, and each dismissal is recorded in the evidence JSON.
+- Heads-up notifications are turned off during the TV captures and restored afterward.
+- TV captures are verified against the expected screen before saving.
+
 ## Related
 
 - [Architecture: mobile & TV](../architecture/mobile-tv.md)
