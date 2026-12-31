@@ -37,8 +37,10 @@ One Postgres database hosts two schemas — one per environment:
 - The active profile pins `hibernate.default_schema` (`application.yml` =
   `"ss-dev"`; `application-prod.yml` = `"ss-prod"`). Every Hibernate table resolves
   there — no entity pins a table schema.
-- `sql/schema.sql` runs on every startup and creates **both** schemas plus their
-  idempotent column backfills, so a fresh `ss-prod` is created automatically.
+- On the default profile, `sql/schema.sql` runs on startup and creates **both** schemas plus their
+  idempotent column backfills. The `prod` profile sets `spring.sql.init.mode` to `never` and
+  `ddl-auto` to `validate`, so a production boot does not run `sql/schema.sql` and does not alter `"ss-prod"`.
+  `"ss-prod"` must already exist before a production boot.
 - Treat both as **separate datasets**: an admin console can switch which one it operates
   on (see [admin per-repo guide](admin.md)).
 - Local two-instance demo:

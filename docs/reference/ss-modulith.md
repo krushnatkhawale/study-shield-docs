@@ -7,7 +7,7 @@ Single deployable Spring Boot application containing all business modules. Repla
 - **Pattern**: Spring Modulith (modular monolith)
 - **Port**: 8080 (single JVM)
 - **Database**: Single PostgreSQL, schemas per environment
-- **Schema Management**: boot-time `sql/schema.sql` (idempotent) + Hibernate `ddl-auto: update`
+- **Schema Management**: boot-time `sql/schema.sql` (idempotent) + Hibernate `ddl-auto: update` on the default profile. The `prod` profile uses `ddl-auto: validate` and does not run `sql/schema.sql`.
 
 ## Modules
 
@@ -69,7 +69,7 @@ All tables live in **per-environment schemas** in one Postgres database:
 | `"ss-prod"` | production | `prod` profile (`SPRING_PROFILES_ACTIVE=prod`) |
 
 - `hibernate.default_schema` pins the schema (`'"ss-dev"'` by default, `'"ss-prod"'` under the `prod` profile); every Hibernate table resolves there, so no entity pins a table schema.
-- `sql/schema.sql` runs on every startup (`spring.sql.init.mode: always`) before `ddl-auto: update`. It is profile-independent: it creates **both** schemas and idempotently backfills shared columns in both, keeping dev and prod in lock-step no matter which profile starts first.
+- On the default profile, `sql/schema.sql` runs on startup (`spring.sql.init.mode: always`) before `ddl-auto: update`. It creates **both** schemas and idempotently backfills shared columns in both. The `prod` profile sets `spring.sql.init.mode` to `never`, so a production boot does not run that script.
 - When prod moves to its own database later, just point `DATABASE_URL` at it from the `prod` profile; nothing else changes.
 
 ### Tables (identical in `"ss-dev"` and `"ss-prod"`)
@@ -96,8 +96,8 @@ All tables live in **per-environment schemas** in one Postgres database:
 
 ## Schema Management
 Flyway was removed (commit `30c6fed`). Schema is managed by:
-1. `sql/schema.sql` — creates both schemas + idempotently backfills `users.user_type`, `questions.version_group_id`/`version_number`, and pre-adds `boards.min_ordinal`/`max_ordinal`; on legacy databases it also migrates the academic catalog (wipes the content chain, drops `class_grades`, drops `subjects.class_grade_id` and `content_packs.subject_id`) before `ddl-auto` runs. Runs before Hibernate so regular `ADD COLUMN` via `ddl-auto` never hits populated tables.
-2. Hibernate `ddl-auto: update` — applies entity changes to the active profile's schema.
+1. `sql/schema.sql` — creates both schemas + idempotently backfills `users.user_type`, `questions.version_group_id`/`version_number`, and pre-adds `boards.min_ordinal`/`max_ordinal`; on legacy databases it also migrates the academic catalog (wipes the content chain, drops `class_grades`, drops `subjects.class_grade_id` and `content_packs.subject_id`) before `ddl-auto` runs. Runs before Hibernate so regular `ADD COLUMN` via `ddl-auto` never hits populated tables. This script does not run on the `prod` profile.
+2. Hibernate `ddl-auto: update` — applies entity changes to the default profile's schema. The `prod` profile uses `ddl-auto: validate` and fails startup when the existing `"ss-prod"` schema does not match the entities.
 
 ## Academic Catalog (matrix)
 Content is anchored to **offerings** (`board_class_subject` = board + class ordinal + global subject), never to display names. The `class_levels` ordinal is the single source of truth for age banding; board labels are presentation.
@@ -117,9 +117,9 @@ Content is anchored to **offerings** (`board_class_subject` = board + class ordi
 - Adding questions later: append to `QuestionBankContent`, use the content admin APIs (`/api/v1/questions`), or POST via the on-demand loader.
 
 ## Configuration
-- `spring.jpa.hibernate.ddl-auto=update` (Hibernate manages schema; no Flyway)
+- `spring.jpa.hibernate.ddl-auto=update` on the default profile (Hibernate manages schema; no Flyway). The `prod` profile sets `ddl-auto` to `validate`.
 - `spring.jpa.properties.hibernate.default_schema` = `"ss-dev"` (default profile) or `"ss-prod"` (`prod` profile)
-- `spring.sql.init.mode=always` runs `sql/schema.sql` (creates both schemas + backfills)
+- `spring.sql.init.mode=always` runs `sql/schema.sql` on the default profile (creates both schemas + backfills). The `prod` profile sets this to `never`.
 - Environment selection: default (dev, schema `"ss-dev"`) — run with `SPRING_PROFILES_ACTIVE=prod --server.port=8082` to launch the prod instance (schema `"ss-prod"`)
 - `spring.datasource.hikari.maximum-pool-size=2`
 - `spring.security.jwt.secret=${JWT_SECRET}`

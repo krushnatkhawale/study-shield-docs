@@ -73,12 +73,14 @@ on an old snapshot.
   Postgres database. `hibernate.default_schema` is `"ss-dev"` under the default profile
   and `"ss-prod"` under the `prod` profile (`SPRING_PROFILES_ACTIVE=prod`). When prod
   later moves to its own database, point `DATABASE_URL` at it from `application-prod.yml`.
-- `spring.jpa.hibernate.ddl-auto=update` (Flyway was removed — see repo-local
-  `ss-modulith/docs/ss-modulith.md` for the schema-management notes).
-- `spring.sql.init.mode=always` runs `sql/schema.sql` on every boot; it creates **both**
+- `spring.jpa.hibernate.ddl-auto=update` on the default profile (Flyway was removed — see repo-local
+  `ss-modulith/docs/ss-modulith.md` for the schema-management notes). The `prod` profile sets
+  `ddl-auto` to `validate`, so a production boot checks the existing `"ss-prod"` schema and fails on drift instead of altering it.
+- `spring.sql.init.mode=always` runs `sql/schema.sql` on the default profile; it creates **both**
   schemas and idempotently backfills `subjects.display_order`, `users.user_type`, and
-  `questions.version_group_id`/`version_number`, so dev and prod stay in lock-step
-  regardless of which profile starts first.
+  `questions.version_group_id`/`version_number`. The `prod` profile sets `spring.sql.init.mode` to `never`,
+  so a production boot does not run `sql/schema.sql` and does not alter `"ss-prod"`. A production database
+  must already have the `"ss-prod"` tables. Schema changes to `"ss-prod"` are a separate migration.
 - `app.jwt.expiration-ms=86400000`
 - `app.catalog-seeding.enabled=true` (startup pre-seed; set `false` for the on-demand-only model)
 - `app.catalog-seeding.async-on-miss=true` (background seed on a bundle miss; requests never seed)

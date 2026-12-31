@@ -67,9 +67,9 @@ Fresh-database rebuild exposed two issues:
 
 ### Follow-ups
 
-- Hibernate re-creates duplicate copies of every table in `public` because entities
+- ~~Hibernate re-creates duplicate copies of every table in `public` because entities
   don't pin a schema. Set the default schema or add `@Table(schema=...)` and switch
-  `ddl-auto` to `validate`.
+  `ddl-auto` to `validate`.~~ Done for production in FEAT-1793560481379: the `prod` profile uses `ddl-auto: validate` and does not run `sql/schema.sql`. The default profile still uses `ddl-auto: update`.
 - `POST /api/v1/users` accepts malformed emails (201) — add bean validation.
 - ~~Regression scenarios "Issue quiz bundle seeds catalog..." assert auto-seeding;
   update them for the flag-gated behavior.~~ Done in FEAT-1793475593350: the scenario
