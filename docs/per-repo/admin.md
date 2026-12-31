@@ -81,7 +81,9 @@ the console talks to for all CRUD:
 - **Goals management** (`GoalsManagementView`, nav Operations → Goals,
   `MainLayout` trophy item): CRUD over the backend `/api/v1/goals` endpoints
   (see [backend guide](backend.md)).
-- **H2 runtime fallback** for LAN/demo runs (`SecurityConfiguration` permits `/h2-console/**`).
+- **Admin boot does not alter the product database** (FEAT-1793562293595). Against Postgres, admin uses `ddl-auto: none` and `spring.sql.init.mode: never`, and startup only reads. A missing `application_settings` table is left missing. If Postgres refuses the connection or the credentials, startup fails and does not switch to H2.
+- **LAN/demo H2 file:** an operator can still select a file database with `DATABASE_URL=jdbc:h2:file:...`. That mode keeps `ddl-auto: update` and can create the default settings row. There is no automatic switch from Postgres to H2.
+- **H2 console:** `/h2-console` is denied for everyone. `SecurityConfiguration` no longer permits that path.
 
 ## Run locally
 
