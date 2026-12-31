@@ -10,11 +10,12 @@ Refresh after a story is added, moved, or edited:
 
 The docs build fails when this file is out of date with the feature files.
 
-Totals: current 1, implemented 13, rejected 3.
+Totals: current 2, implemented 13, rejected 3.
 
 | Folder | Id | Legacy | Name | Status | Review | Components |
 |--------|----|--------|------|--------|--------|------------|
 | current | FEAT-1798401065229 |  | Record important mobile and TV flows as screen evidence | Backlog |  | study-shield (mobile, tv) |
+| current | FEAT-1798743398176 |  | Parent sign-in keeps the parent name and startup auth tests match decisions | Backlog |  | study-shield (mobile) |
 | implemented | FEAT-1793475593389 | SS-REL-01 | The result always lands on the right kid | Implemented |  | study-shield (mobile, tv) |
 | implemented | FEAT-1793475593390 | SS-BIZ-03 | School-syllabus trust without a brochure | Implemented |  | study-shield (mobile) |
 | implemented | FEAT-1793475593391 | SS-EXP-04 | Performance in plain words, not charts-first | Implemented |  | study-shield (mobile) |
