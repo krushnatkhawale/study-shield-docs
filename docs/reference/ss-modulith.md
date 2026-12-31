@@ -133,5 +133,6 @@ Content is anchored to **offerings** (`board_class_subject` = board + class ordi
 
 ## Deployment
 - **Dockerfile**: Multi-stage build (eclipse-temurin:21-jdk-jammy → eclipse-temurin:21-jre-jammy)
-- **Health Check**: `/actuator/health`
+- **Health Check**: `/actuator/health`. Under the `prod` profile this stays available without a token and reports status only, with no database or component details. The body still includes the `liveness` and `readiness` group names.
+- **API docs**: under the `prod` profile, Swagger UI and the OpenAPI document require an ADMIN Bearer token. Anonymous callers, invalid tokens, and signed-in non-admin users are refused. Other profiles still serve those docs without a token.
 - **Render.com**: Single Docker Web Service, ~150 hours/month (free tier)
