@@ -157,7 +157,7 @@ confirm-purge → load (pinned ref or uploaded file) → count report.
 
 ## Legacy migration (`schema.sql`)
 
-On databases that still carry `content_packs.subject_id`, startup:
+On the default profile, for databases that still carry `content_packs.subject_id`, startup runs `sql/schema.sql` and:
 1. Wipes the content chain: `questions`, `quizzes`, `content_packs`, `quiz_bundles`,
    `subjects` (CASCADE).
 2. Drops `subjects.class_grade_id`, drops table `class_grades`.
@@ -166,3 +166,5 @@ On databases that still carry `content_packs.subject_id`, startup:
 
 `quiz_attempts`, `attempt_answers`, `question_feedback`, `quiz_results`, and
 `child_profiles` keep their plain Long references by design (no cascade on wipe).
+
+The `prod` profile does not run `sql/schema.sql`, so a production boot does not perform this legacy migration.
