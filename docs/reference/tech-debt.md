@@ -70,7 +70,7 @@ Fresh-database rebuild exposed two issues:
 - ~~Hibernate re-creates duplicate copies of every table in `public` because entities
   don't pin a schema. Set the default schema or add `@Table(schema=...)` and switch
   `ddl-auto` to `validate`.~~ Done for production in FEAT-1793560481379: the `prod` profile uses `ddl-auto: validate` and does not run `sql/schema.sql`. The default profile still uses `ddl-auto: update`.
-- `POST /api/v1/users` accepts malformed emails (201) — add bean validation.
+- ~~`POST /api/v1/users` accepts malformed emails (201) — add bean validation.~~ Done in FEAT-1793560481380: create and update of users and admin users reject an email that is not an email with 400 "Must be a valid email address". A blank email still returns 400 "Email is required". Sign-up `loginId` is unchanged.
 - ~~Regression scenarios "Issue quiz bundle seeds catalog..." assert auto-seeding;
   update them for the flag-gated behavior.~~ Done in FEAT-1793475593350: the scenario
   now asserts the read-only, pre-seeded path.
