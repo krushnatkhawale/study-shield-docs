@@ -43,6 +43,7 @@ A developer agent does not start work until the brief is approved. It does not m
 8. **Close the loop.** After merge, the Friday backlog job moves the feature from `current/` to `implemented/`. The orchestrator checks that the docs match what shipped.
    - When a story is completed and its work is merged, the corresponding documentation is pushed as well. That includes architecture, guides, and screen-flow notes that still describe the behavior from before the change.
    - Docs changes for that story use the same branch name and commit subject, `FEAT-<id>-<slug>` and `FEAT-<id>: <feature name>`, and are opened as a pull request. They are not merged until Krushnat asks.
+   - The documentation pull request description links every relevant pull request for that story, including the code pull requests.
    - A story is not closed while those documentation updates are only local.
 
 ## Stories page and stories context
@@ -65,13 +66,24 @@ Every feature brief names the tests before work starts.
 
 ## Evidence
 
-Each delivered feature includes evidence that the behavior works, attached to the pull request or linked from it.
+Each delivered feature includes visual evidence that the behavior works, attached to the pull request or linked from it. A written summary in the pull request description is not that evidence.
 
+- The evidence shows a before and after, or it highlights what is new.
 - Preferred: a small GIF of the feature in use.
-- Otherwise: a short, lightweight video.
-- For a backend or admin change with no useful screen, evidence can be the test output plus a short recording or screenshot of the request and response, or of the admin screen.
+- Otherwise: a short, lightweight video, or screenshots of the changed behavior.
+- For a backend or admin change with no useful screen, attach the test output or a screenshot of the request and response, and mark the before and after or the new result.
 - Evidence shows the success case. If the brief has a visible failure case, include that too when it is practical.
 - Keep the file small enough to attach to a pull request. Do not use evidence as a substitute for the tests.
+- A pull request is not ready for review until that visual evidence is on it.
+- Recorded Android emulator runs stay later, under FEAT-1798401065229. Until then, use a screenshot, GIF, or short recording that can be captured without that emulator setup.
+
+## Token use
+
+- Read the brief, the matching short checklist, and only the files that task touches.
+- Do not reload the full delivery history, unrelated repos, or raw logs when a short summary is enough.
+- Pass summaries between agents. Keep raw test logs and screenshots as attachments, not pasted into the coordination chat.
+- Use `docs/backlog/stories-context.md` before planning or suggesting a story.
+- Do not start parallel implementations or extra review agents for the same change.
 
 ## Releases and tags
 
