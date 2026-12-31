@@ -39,6 +39,6 @@ These three are implemented:
 2. Prod boot validates the profile schema: [FEAT-1793560481379](implemented/FEAT-1793560481379.md).
 3. Reject a user email that is not an email: [FEAT-1793560481380](implemented/FEAT-1793560481380.md).
 
-Still later: [FEAT-1798401065229](current/FEAT-1798401065229.md), Record important mobile and TV flows as screen evidence.
+Also implemented: [FEAT-1798401065229](implemented/FEAT-1798401065229.md), Record important mobile and TV flows as screen evidence, merged in [study-shield pull request #7](https://github.com/krushnatkhawale/study-shield/pull/7).
 
 Pairing by room code and the three-step first-run stepper stay in `rejected/`.
