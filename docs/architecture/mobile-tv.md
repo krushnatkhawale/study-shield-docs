@@ -17,8 +17,9 @@ Source: `diagrams/mobile-tv-component.puml` (rendered with PlantUML + C4-PlantUM
 - Parent auth/signup, kid profiles ("Kid 1" default, grade "Trial"), quiz presentation config.
 - **Content is server-first**: `QuizLoader` issues `POST /api/v1/quiz-bundles` and returns
   what the backend provides. **No bundled quiz assets** ship in the APK.
-- On login, `TrialContentDownloader` seeds the Trial/Nursery question bank to the backend
-  (`POST /api/v1/questions/load`) fire-and-forget so Trial always has content.
+- Parent login, signup, session restore, parent selection, and guest sessions do not write
+  the question bank. The former `TrialContentDownloader` seed is no longer called. Trial
+  (mapped to Nursery) content comes from the backend through `POST /api/v1/quiz-bundles`.
 - Sends `InterruptionCommand` to the TV with `mobileIp` + `resultCallbackPort` and listens
   for the `QuizResultMessage` on that port.
 

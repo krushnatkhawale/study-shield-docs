@@ -15,10 +15,13 @@ Documentation now lives on **this site** (the repo keeps only a pointer in `docs
 
 ## Quick commands
 
+Loading questions requires an **admin** token (`$ADMIN_TOKEN`).
+
 ```bash
 cd REPOS/study-shield-backend
 ./gradlew :ss-modulith:test          # run backend tests
 curl -X POST "$BASE/api/v1/questions/load" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" -d @question-bank.json
 ```
 

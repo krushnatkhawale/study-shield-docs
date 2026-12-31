@@ -48,7 +48,7 @@ Source: `diagrams/backend-component.puml` (rendered with PlantUML + C4-PlantUML 
 `CatalogStartupSeeder` **pre-seeds the curated bands at boot** (`app.catalog-seeding.enabled`,
 default `true`) for the board-agnostic `ALL` board, after the academic structure is loaded.
 A band that cannot be resolved is logged and skipped; it never stops the app from booting.
-Content can also be loaded on demand via **`POST /api/v1/questions/load`**, which
+Content can also be loaded on demand by an admin via **`POST /api/v1/questions/load`**, which
 auto-creates the whole chain:
 
 ```

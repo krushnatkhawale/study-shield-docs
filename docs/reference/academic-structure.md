@@ -117,7 +117,7 @@ WHERE b.code = 'TN' AND cl.ordinal BETWEEN 1 AND 16
 ON CONFLICT ON CONSTRAINT uk_board_class_subject_offering DO NOTHING;
 ```
 
-Content then arrives through the normal pipeline: `POST /api/v1/questions/load` with
+Content then arrives through the normal pipeline: an admin calls `POST /api/v1/questions/load` with
 `boardCode: "TN"` (or manual `content_pack`/`quiz`/`question` writes against the offering),
 and a bundle request for `boardCode: "TN"` serves it. Restart finishes the job by aligning
 `boards.min_ordinal/max_ordinal` with the matrix (only widened, never narrowed).
