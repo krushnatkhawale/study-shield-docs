@@ -22,10 +22,19 @@ Added by [FEAT-1798401065229](../backlog/implemented/FEAT-1798401065229.md) in [
 
 | Gate | When | What runs |
 |------|------|-----------|
-| Fast gate | Every push | `./gradlew testDebugUnitTest` and `./gradlew validateDebugScreenshotTest`, for mobile and TV, plus the screen evidence script tests |
+| Fast gate | Every push | `./gradlew testDebugUnitTest` and `./gradlew validateDebugScreenshotTest`, for mobile and TV, plus the screen evidence script tests and the automatic pull request script tests |
+| Automatic pull request (`open-pull-request`) | After the fast gate passes on a push to a `FEAT-<id>-<slug>` feature branch | `python3 .github/scripts/open_pull_request.py`, which opens a pull request to `main` or skips if one is already open |
 | Heavy gate | Pull requests only | `python3 -u .github/screen-evidence/parallel_heavy.py --out build/screen-evidence-input --build`, on separate mobile and TV emulators started in parallel. Job limit 20 minutes; script budget 1080 seconds |
 
 The heavy gate logs when each emulator is waiting to start, when each has started, and when the tests started. Both apps keep applicationId `com.kaushalya.interrupter`.
+
+### Automatic pull requests
+
+Added by [FEAT-1798756621511](../backlog/implemented/FEAT-1798756621511.md) in [study-shield pull request #9](https://github.com/krushnatkhawale/study-shield/pull/9). The `open-pull-request` job needs the fast gate job `test`, runs only on pushes to branches other than `main`, and has a 5-minute limit. It uses `GITHUB_TOKEN` with `contents: read` and `pull-requests: write`. It never merges, approves, or pushes.
+
+After a person approves the pull-request workflow run, the heavy gate, coverage check, and screen evidence report run; see [delivery guide](../decisions/delivery-guide.md#automatic-pull-requests). The script tests run in the fast gate with `python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v`.
+
+### Screen evidence
 
 To capture evidence for a change, name the important flows in its brief and select them in `study-shield/.github/screen-evidence/flows.json`. The `screen-evidence` artifact contains screenshots labeled by flow, app, and commit, and a report of missing evidence. Attach or link those screenshots in the pull request.
 
