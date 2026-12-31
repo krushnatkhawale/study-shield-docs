@@ -10,16 +10,10 @@ Refresh after a story is added, moved, or edited:
 
 The docs build fails when this file is out of date with the feature files.
 
-Totals: current 7, implemented 7, rejected 3.
+Totals: current 1, implemented 13, rejected 3.
 
 | Folder | Id | Legacy | Name | Status | Review | Components |
 |--------|----|--------|------|--------|--------|------------|
-| current | FEAT-1793560481378 |  | Quiz Setup Select sends that quiz | Backlog |  | study-shield (mobile) |
-| current | FEAT-1793560481379 |  | Prod boot validates the profile schema | Backlog |  | study-shield-backend |
-| current | FEAT-1793560481380 |  | Reject a user email that is not an email | Backlog |  | study-shield-backend |
-| current | FEAT-1793562293589 |  | Parent login must not write the question bank | Backlog |  | study-shield (mobile); study-shield-backend |
-| current | FEAT-1793562293592 |  | Prod profile hides API docs and health details | Backlog |  | study-shield-backend |
-| current | FEAT-1793562293595 |  | Admin boot must not alter the product database | Backlog |  | study-shield-backend-admin |
 | current | FEAT-1798401065229 |  | Record important mobile and TV flows as screen evidence | Backlog |  | study-shield (mobile, tv) |
 | implemented | FEAT-1793475593389 | SS-REL-01 | The result always lands on the right kid | Implemented |  | study-shield (mobile, tv) |
 | implemented | FEAT-1793475593390 | SS-BIZ-03 | School-syllabus trust without a brochure | Implemented |  | study-shield (mobile) |
@@ -28,6 +22,12 @@ Totals: current 7, implemented 7, rejected 3.
 | implemented | FEAT-1793475593393 | SS-EXP-06 | Pick the child by age and photo, not board jargon | Implemented |  | study-shield (mobile) |
 | implemented | FEAT-1793475593394 | SS-EXP-07 | Voice walkthrough for setup | Implemented |  | study-shield (mobile) |
 | implemented | FEAT-1793475593395 | SS-EXP-08 | One-tap play again for the same child | Implemented |  | study-shield (mobile) |
+| implemented | FEAT-1793560481378 |  | Quiz Setup Select sends that quiz | Implemented |  | study-shield (mobile) |
+| implemented | FEAT-1793560481379 |  | Prod boot validates the profile schema | Implemented |  | study-shield-backend |
+| implemented | FEAT-1793560481380 |  | Reject a user email that is not an email | Implemented |  | study-shield-backend |
+| implemented | FEAT-1793562293589 |  | Parent login must not write the question bank | Implemented |  | study-shield (mobile); study-shield-backend |
+| implemented | FEAT-1793562293592 |  | Prod profile hides API docs and health details | Implemented |  | study-shield-backend |
+| implemented | FEAT-1793562293595 |  | Admin boot must not alter the product database | Implemented |  | study-shield-backend-admin |
 | rejected | FEAT-1793475593396 | SS-EXP-01 | Three steps to first quiz | Backlog | Reject | study-shield (mobile) |
 | rejected | FEAT-1793475593397 | SS-EXP-02 | Pair the TV without typing an IP | Backlog | Reject | study-shield (mobile, tv) |
 | rejected | FEAT-1793475593398 | SS-EXP-03 | App speaks the parent's language | Backlog | Reject | study-shield (mobile) |
