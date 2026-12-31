@@ -41,4 +41,6 @@ These three are implemented:
 
 Also implemented: [FEAT-1798401065229](implemented/FEAT-1798401065229.md), Record important mobile and TV flows as screen evidence, merged in [study-shield pull request #7](https://github.com/krushnatkhawale/study-shield/pull/7).
 
+Also implemented: [FEAT-1798743398176](implemented/FEAT-1798743398176.md), Parent sign-in keeps the parent name and startup auth tests match decisions, merged in [study-shield pull request #8](https://github.com/krushnatkhawale/study-shield/pull/8).
+
 Pairing by room code and the three-step first-run stepper stay in `rejected/`.

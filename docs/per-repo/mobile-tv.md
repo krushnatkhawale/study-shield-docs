@@ -32,11 +32,15 @@ To capture evidence for a change, name the important flows in its brief and sele
 - In CI, the test harness relays the `quiz-send-play-return` quiz between the emulators. It is not a direct product LAN socket. The TV answers only with D-pad presses and returns the result for `kidName` to mobile.
 - System UI and system-process "isn't responding" dialogs are dismissed with Wait, and each dismissal is recorded in the evidence JSON.
 - Heads-up notifications are turned off during the TV captures and restored afterward.
-- TV captures are verified against the expected screen before saving.
+- TV captures are verified against the expected screen before saving. If recurring system ANR dialogs interrupt a capture, it retries after each dismissal, with at most 5 recoveries and 120 seconds per capture ([FEAT-1798743398176](../backlog/implemented/FEAT-1798743398176.md)).
 
 ## Related
 
 - [Architecture: mobile & TV](../architecture/mobile-tv.md)
+
+## Recent changes — January 2027
+
+- **Parent sign-in keeps the parent name** ([FEAT-1798743398176](../backlog/implemented/FEAT-1798743398176.md), [study-shield pull request #8](https://github.com/krushnatkhawale/study-shield/pull/8)): mobile `AuthViewModel.handleAuthResponse` and `handleParentSelection` keep the parent id and name in the stored profile, so the home greeting and drawer show the parent's name. Startup still keeps the stored session when validation fails, following the 2026-09-05 ADR.
 
 ## Recent changes — September 2026
 
