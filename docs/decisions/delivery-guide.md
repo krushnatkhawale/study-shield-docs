@@ -41,6 +41,9 @@ A developer agent does not start work until the brief is approved. It does not m
 6. **Test and evidence.** See below. A feature is not ready for review without test results and evidence.
 7. **Review.** The orchestrator checks each pull request against the brief, the invariants, the tests, and the evidence. Gaps go back to the developer agent.
 8. **Close the loop.** After merge, the Friday backlog job moves the feature from `current/` to `implemented/`. The orchestrator checks that the docs match what shipped.
+   - When a story is completed and its work is merged, the corresponding documentation is pushed as well. That includes architecture, guides, and screen-flow notes that still describe the behavior from before the change.
+   - Docs changes for that story use the same branch name and commit subject, `FEAT-<id>-<slug>` and `FEAT-<id>: <feature name>`, and are opened as a pull request. They are not merged until Krushnat asks.
+   - A story is not closed while those documentation updates are only local.
 
 ## Stories page and stories context
 

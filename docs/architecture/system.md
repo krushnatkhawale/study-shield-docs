@@ -18,7 +18,7 @@ Source: `diagrams/container.puml` (rendered with PlantUML + C4-PlantUML via `./s
 
 | Edge | Transport | Direction | Payload |
 |------|-----------|-----------|---------|
-| Mobile ↔ Backend | **HTTPS REST** (Retrofit, `onrender.com`) | two-way | auth, kid profiles, quiz bundles, `POST /questions/load`, pushed results, feedback |
+| Mobile ↔ Backend | **HTTPS REST** (Retrofit, `onrender.com`) | two-way | auth, kid profiles, quiz bundles, pushed results, feedback |
 | Mobile → TV | **LAN TCP** to TV's own `ServerSocket(8888)` | one-way | `InterruptionCommand` (with `mobileIp` + `resultCallbackPort`) |
 | TV → Mobile | **LAN TCP** to the mobile's `callbackPort` | one-way | `QuizResultMessage` (score, kidName) |
 | Backend → DB | **JDBC / HikariCP** | two-way | SQL over rows in module schemas |
@@ -36,7 +36,7 @@ Source: `diagrams/container.puml` (rendered with PlantUML + C4-PlantUML via `./s
 - Both mobile and TV maintain **their own** copies of `InterruptionCommand` /
   `QuizResultMessage` — any new field must be added to BOTH.
 - The mobile is the only app that reaches the backend; it is therefore the sync point for
-  quiz content (trial seed via `POST /questions/load`) and results.
+  quiz content (read via `POST /api/v1/quiz-bundles`) and results. Parent sessions do not write the question bank, and the backend allows question writes only for admins.
 - Result attribution is keyed by `kidName` so results stay correct across account switches
   (the TV must not replay a stale callback port from a previous account).
 

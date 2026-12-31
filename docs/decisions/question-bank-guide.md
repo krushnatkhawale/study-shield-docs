@@ -96,10 +96,12 @@ Content follows the common **CBSE/ICSE core** and is hosted on the board-agnosti
 
 ## Loading content
 
-The DB starts empty. Content reaches it one of three ways:
+Content can be loaded on demand by an admin. Startup catalog seeding runs only when `app.catalog-seeding.enabled` is `true` (see [Config flags](#config-flags)); the checked-in `application.yml` sets it to `false`.
+
+Only users with the **ADMIN** role can create, bulk-create, load, update, or delete questions, or assign a question to a quiz. This includes `POST /api/v1/questions`, `POST /api/v1/questions/bulk`, `POST /api/v1/questions/load`, `POST /api/v1/questions/{id}/assign-quiz`, `PUT /api/v1/questions/{id}`, and `DELETE /api/v1/questions/{id}`. Any signed-in user can still read questions and request `POST /api/v1/quiz-bundles`.
 
 ### 1. On-demand batch loader — `POST /api/v1/questions/load`
-Accepts a list of `QuestionBankLoadItem`s. Each item carries enough metadata for the
+Requires an admin token. Accepts a list of `QuestionBankLoadItem`s. Each item carries enough metadata for the
 loader (`content/service/QuestionBankLoader.java`) to auto-create the whole chain
 **Board → BoardClass → offering → ContentPack → Quiz → Question**
 (`className` is resolved to a class ordinal, never stored as identity):
@@ -138,6 +140,7 @@ Load it with:
 
 ```bash
 curl -X POST "$BASE/api/v1/questions/load" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d @question-bank.json
 ```
@@ -146,10 +149,11 @@ Regenerate it (or regenerate for a new subject/grade) by re-running a small gene
 that walks `QuestionBankContent.BANK` and emits the item JSON — the file is produced from
 the same source of truth, so nothing is hand-maintained.
 
-### 3. Mobile per-login Trial seed
-The mobile app seeds **only** the Trial/Nursery bank on login via the same `/questions/load`
-endpoint (`TrialContentDownloader` on the mobile side). It is fire-and-forget and
-repeat-safe. To push more content to every login, expand the embedded Trial bank there.
+### Mobile app and Trial content
+The mobile app does not write the question bank on login, signup, session restore, parent
+selection, or guest sessions. It retrieves quiz content through `POST /api/v1/quiz-bundles`.
+To add Trial/Nursery content, update the curated Nursery questions in `QuestionBankContent.java`
+or have an admin load it through `POST /api/v1/questions/load`.
 
 ## Adding a NEW subject (change process)
 
