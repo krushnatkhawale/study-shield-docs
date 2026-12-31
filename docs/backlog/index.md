@@ -33,8 +33,12 @@ The compact list of the same stories is committed in [stories-context.md](storie
 
 Do not start pictures, paywall, or OTP until this path is obvious on a cheap phone and a cheap stick:
 
-1. Quiz Setup Select sends that quiz: [FEAT-1793560481378](current/FEAT-1793560481378.md).
-2. Prod boot validates the profile schema: [FEAT-1793560481379](current/FEAT-1793560481379.md).
-3. Reject a user email that is not an email: [FEAT-1793560481380](current/FEAT-1793560481380.md).
+These three are implemented:
+
+1. Quiz Setup Select sends that quiz: [FEAT-1793560481378](implemented/FEAT-1793560481378.md).
+2. Prod boot validates the profile schema: [FEAT-1793560481379](implemented/FEAT-1793560481379.md).
+3. Reject a user email that is not an email: [FEAT-1793560481380](implemented/FEAT-1793560481380.md).
+
+Still later: [FEAT-1798401065229](current/FEAT-1798401065229.md), Record important mobile and TV flows as screen evidence.
 
 Pairing by room code and the three-step first-run stepper stay in `rejected/`.
