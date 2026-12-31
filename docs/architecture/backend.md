@@ -81,6 +81,8 @@ on an old snapshot.
   `questions.version_group_id`/`version_number`. The `prod` profile sets `spring.sql.init.mode` to `never`,
   so a production boot does not run `sql/schema.sql` and does not alter `"ss-prod"`. A production database
   must already have the `"ss-prod"` tables. Schema changes to `"ss-prod"` are a separate migration.
+- Under the `prod` profile, Swagger UI and the OpenAPI document require an ADMIN Bearer token. Anonymous callers, invalid tokens, and signed-in non-admin users are refused. Other profiles still serve those docs without a token.
+- Under the `prod` profile, `GET /actuator/health` stays available without a token and reports status only, with no database or component details. The body still includes the `liveness` and `readiness` group names. Other profiles still include health details.
 - `app.jwt.expiration-ms=86400000`
 - `app.catalog-seeding.enabled=true` (startup pre-seed; set `false` for the on-demand-only model)
 - `app.catalog-seeding.async-on-miss=true` (background seed on a bundle miss; requests never seed)
