@@ -35,11 +35,11 @@ A developer agent does not start work until the brief is approved. It does not m
    - The parent initiates. The kid only plays. No menus, login, or browsing on the TV.
    - Results are attributed by `kidName`.
    - Do not implement a rejected feature.
-3. **Cross-repo impact.** For each StudyShield repo, say whether it changes, and name the contract that ties it to the others. Note any Open-School integration point without scheduling Open-School work.
+3. **Cross-repo impact.** For each StudyShield repo, say whether it changes, and name the contract that ties it to the others. Note any Open-School integration point without scheduling Open-School work. For each change, also identify which other StudyShield components, apps, or repos are impacted, including callers of the changed behavior, and say whether tests cover that impacted part. A test in the changed repo does not by itself show that an impacted app is covered.
 4. **Feature brief.** Write one `FEAT-<id>` file in the existing format: user story, components, technical context, acceptance with a success case and a failure case, API or data contract impact, and testing requirements. Add the sections below for testing evidence and release impact. Krushnat reviews the brief before implementation.
 5. **Delivery.** Each affected code repo gets a branch `FEAT-<id>-<slug>` and a pull request titled `FEAT-<id>: <feature name>`. Docs changes for the same feature use the same branch name and commit subject. Pull requests stay open until Krushnat asks to merge.
 6. **Test and evidence.** See below. A feature is not ready for review without test results and evidence.
-7. **Review.** The orchestrator checks each pull request against the brief, the invariants, the tests, and the evidence. Gaps go back to the developer agent.
+7. **Review.** The orchestrator checks each pull request against the brief, the invariants, the tests, and the evidence. The review also names the other StudyShield components, apps, or repos impacted by the change, and whether tests cover that impacted part. Gaps go back to the developer agent.
 8. **Close the loop.** After merge, the Friday backlog job moves the feature from `current/` to `implemented/`. The orchestrator checks that the docs match what shipped.
    - When a story is completed and its work is merged, the corresponding documentation is pushed as well. That includes architecture, guides, and screen-flow notes that still describe the behavior from before the change.
    - Docs changes for that story use the same branch name and commit subject, `FEAT-<id>-<slug>` and `FEAT-<id>: <feature name>`, and are opened as a pull request. They are not merged until Krushnat asks.
