@@ -29,6 +29,15 @@ The compact list of the same stories is committed in [stories-context.md](storie
 
 <!-- stories-table -->
 
+## Current stories
+
+Krushnat picked these four stories from the January 1, 2027 research round. They are listed in priority order. Adding them to the backlog does not start implementation.
+
+1. Parent sees which questions the child missed: [FEAT-1798759301001](current/FEAT-1798759301001.md).
+2. A finished quiz result is not lost when the phone is not listening: [FEAT-1798759301002](current/FEAT-1798759301002.md). Open questions for Krushnat to answer at refinement.
+3. Parent can delete their account and the family's data: [FEAT-1798759301003](current/FEAT-1798759301003.md). Open questions for Krushnat to answer at refinement.
+4. Content author sees parent feedback on questions: [FEAT-1798759301004](current/FEAT-1798759301004.md).
+
 ## Suggested next slice
 
 Do not start pictures, paywall, or OTP until this path is obvious on a cheap phone and a cheap stick:

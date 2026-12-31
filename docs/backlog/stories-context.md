@@ -10,10 +10,14 @@ Refresh after a story is added, moved, or edited:
 
 The docs build fails when this file is out of date with the feature files.
 
-Totals: current 0, implemented 15, rejected 3.
+Totals: current 4, implemented 15, rejected 3.
 
 | Folder | Id | Legacy | Name | Status | Review | Components |
 |--------|----|--------|------|--------|--------|------------|
+| current | FEAT-1798759301001 |  | Parent sees which questions the child missed | Backlog |  | study-shield (tv, mobile) |
+| current | FEAT-1798759301002 |  | A finished quiz result is not lost when the phone is not listening | Backlog |  | study-shield (tv, mobile) |
+| current | FEAT-1798759301003 |  | Parent can delete their account and the family's data | Backlog |  | study-shield (mobile); study-shield-backend |
+| current | FEAT-1798759301004 |  | Content author sees parent feedback on questions | Backlog |  | study-shield-backend; study-shield-backend-admin |
 | implemented | FEAT-1793475593389 | SS-REL-01 | The result always lands on the right kid | Implemented |  | study-shield (mobile, tv) |
 | implemented | FEAT-1793475593390 | SS-BIZ-03 | School-syllabus trust without a brochure | Implemented |  | study-shield (mobile) |
 | implemented | FEAT-1793475593391 | SS-EXP-04 | Performance in plain words, not charts-first | Implemented |  | study-shield (mobile) |
