@@ -49,6 +49,8 @@ To capture evidence for a change, name the important flows in its brief and sele
 
 ## Recent changes — January 2027
 
+- **Parent sees which questions the child missed** ([FEAT-1798759301001](../backlog/implemented/FEAT-1798759301001.md), [study-shield pull request #10](https://github.com/krushnatkhawale/study-shield/pull/10)): the TV sends an optional `missedQuestions` list in `QuizResultMessage`. Mobile stores it through Room migration 15 to 16 and shows it on Result Details. See [missed questions in QuizResultMessage](../architecture/mobile-tv.md#missed-questions-in-quizresultmessage).
+
 - **Parent sign-in keeps the parent name** ([FEAT-1798743398176](../backlog/implemented/FEAT-1798743398176.md), [study-shield pull request #8](https://github.com/krushnatkhawale/study-shield/pull/8)): mobile `AuthViewModel.handleAuthResponse` and `handleParentSelection` keep the parent id and name in the stored profile, so the home greeting and drawer show the parent's name. Startup still keeps the stored session when validation fails, following the 2026-09-05 ADR.
 
 ## Recent changes — September 2026
