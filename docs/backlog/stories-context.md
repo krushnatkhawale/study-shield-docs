@@ -10,11 +10,10 @@ Refresh after a story is added, moved, or edited:
 
 The docs build fails when this file is out of date with the feature files.
 
-Totals: current 4, implemented 16, rejected 3.
+Totals: current 3, implemented 17, rejected 3.
 
 | Folder | Id | Legacy | Name | Status | Review | Components |
 |--------|----|--------|------|--------|--------|------------|
-| current | FEAT-1798759301001 |  | Parent sees which questions the child missed | Backlog |  | study-shield (tv, mobile) |
 | current | FEAT-1798759301002 |  | A finished quiz result is not lost when the phone is not listening | Backlog |  | study-shield (tv, mobile) |
 | current | FEAT-1798759301003 |  | Parent can delete their account and the family's data | Backlog |  | study-shield (mobile); study-shield-backend |
 | current | FEAT-1798759301004 |  | Content author sees parent feedback on questions | Backlog |  | study-shield-backend; study-shield-backend-admin |
@@ -34,6 +33,7 @@ Totals: current 4, implemented 16, rejected 3.
 | implemented | FEAT-1798401065229 |  | Record important mobile and TV flows as screen evidence | Implemented |  | study-shield (mobile, tv) |
 | implemented | FEAT-1798743398176 |  | Parent sign-in keeps the parent name and startup auth tests match decisions | Implemented |  | study-shield (mobile) |
 | implemented | FEAT-1798756621511 |  | Open the pull request automatically after the fast gate passes | Implemented |  | study-shield (CI); study-shield-docs (documentation) |
+| implemented | FEAT-1798759301001 |  | Parent sees which questions the child missed | Implemented |  | study-shield (tv, mobile) |
 | rejected | FEAT-1793475593396 | SS-EXP-01 | Three steps to first quiz | Backlog | Reject | study-shield (mobile) |
 | rejected | FEAT-1793475593397 | SS-EXP-02 | Pair the TV without typing an IP | Backlog | Reject | study-shield (mobile, tv) |
 | rejected | FEAT-1793475593398 | SS-EXP-03 | App speaks the parent's language | Backlog | Reject | study-shield (mobile) |

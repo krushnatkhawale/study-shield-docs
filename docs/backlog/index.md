@@ -31,12 +31,11 @@ The compact list of the same stories is committed in [stories-context.md](storie
 
 ## Current stories
 
-Krushnat picked these four stories from the January 1, 2027 research round. They are listed in priority order. Adding them to the backlog does not start implementation.
+Krushnat picked four stories from the January 1, 2027 research round. The first, FEAT-1798759301001, is implemented. The remaining three are listed below in priority order. Adding them to the backlog does not start implementation.
 
-1. Parent sees which questions the child missed: [FEAT-1798759301001](current/FEAT-1798759301001.md).
-2. A finished quiz result is not lost when the phone is not listening: [FEAT-1798759301002](current/FEAT-1798759301002.md). Open questions for Krushnat to answer at refinement.
-3. Parent can delete their account and the family's data: [FEAT-1798759301003](current/FEAT-1798759301003.md). Open questions for Krushnat to answer at refinement.
-4. Content author sees parent feedback on questions: [FEAT-1798759301004](current/FEAT-1798759301004.md).
+1. A finished quiz result is not lost when the phone is not listening: [FEAT-1798759301002](current/FEAT-1798759301002.md). Open questions for Krushnat to answer at refinement.
+2. Parent can delete their account and the family's data: [FEAT-1798759301003](current/FEAT-1798759301003.md). Open questions for Krushnat to answer at refinement.
+3. Content author sees parent feedback on questions: [FEAT-1798759301004](current/FEAT-1798759301004.md).
 
 ## Suggested next slice
 
@@ -53,5 +52,7 @@ Also implemented: [FEAT-1798401065229](implemented/FEAT-1798401065229.md), Recor
 Also implemented: [FEAT-1798743398176](implemented/FEAT-1798743398176.md), Parent sign-in keeps the parent name and startup auth tests match decisions, merged in [study-shield pull request #8](https://github.com/krushnatkhawale/study-shield/pull/8).
 
 Also implemented: [FEAT-1798756621511](implemented/FEAT-1798756621511.md), Open the pull request automatically after the fast gate passes, merged in [study-shield pull request #9](https://github.com/krushnatkhawale/study-shield/pull/9).
+
+Also implemented: [FEAT-1798759301001](implemented/FEAT-1798759301001.md), Parent sees which questions the child missed, merged in [study-shield pull request #10](https://github.com/krushnatkhawale/study-shield/pull/10).
 
 Pairing by room code and the three-step first-run stepper stay in `rejected/`.

@@ -20,7 +20,7 @@ Source: `diagrams/container.puml` (rendered with PlantUML + C4-PlantUML via `./s
 |------|-----------|-----------|---------|
 | Mobile ↔ Backend | **HTTPS REST** (Retrofit, `onrender.com`) | two-way | auth, kid profiles, quiz bundles, pushed results, feedback |
 | Mobile → TV | **LAN TCP** to TV's own `ServerSocket(8888)` | one-way | `InterruptionCommand` (with `mobileIp` + `resultCallbackPort`) |
-| TV → Mobile | **LAN TCP** to the mobile's `callbackPort` | one-way | `QuizResultMessage` (score, kidName) |
+| TV → Mobile | **LAN TCP** to the mobile's `callbackPort` | one-way | `QuizResultMessage` (score, kidName, optional `missedQuestions`) |
 | Backend → DB | **JDBC / HikariCP** | two-way | SQL over rows in module schemas |
 
 > For the internals of the backend container see the
@@ -35,6 +35,10 @@ Source: `diagrams/container.puml` (rendered with PlantUML + C4-PlantUML via `./s
   sends the `QuizResultMessage`.
 - Both mobile and TV maintain **their own** copies of `InterruptionCommand` /
   `QuizResultMessage` — any new field must be added to BOTH.
+- `QuizResultMessage` carries an optional `missedQuestions` list from TV to mobile: the question
+  number, question, child's answer, and correct answer for each missed question. Mobile stores
+  it locally and shows it on Result Details. This list is not sent to the backend. `kidName`
+  is unchanged. See [missed questions in QuizResultMessage](mobile-tv.md#missed-questions-in-quizresultmessage).
 - The mobile is the only app that reaches the backend; it is therefore the sync point for
   quiz content (read via `POST /api/v1/quiz-bundles`) and results. Parent sessions do not write the question bank, and the backend allows question writes only for admins.
 - Result attribution is keyed by `kidName` so results stay correct across account switches

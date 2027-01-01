@@ -25,7 +25,7 @@ Architecture: [system](../architecture/system.md), [mobile & TV](../architecture
 ## Invariants — never violate
 
 1. **TV has no HTTP client.** It does not call the backend. Quiz JSON and results travel **Mobile ↔ TV on the LAN**.
-2. **Socket pattern:** TV listens `ServerSocket(8888)`. Mobile sends `InterruptionCommand` (includes `mobileIp` + `resultCallbackPort`). TV opens a socket back and sends `QuizResultMessage`.
+2. **Socket pattern:** TV listens `ServerSocket(8888)`. Mobile sends `InterruptionCommand` (includes `mobileIp` + `resultCallbackPort`). TV opens a socket back and sends `QuizResultMessage`, which includes `kidName` and the optional `missedQuestions` list that stays on the phone ([details](../architecture/mobile-tv.md#missed-questions-in-quizresultmessage)).
 3. **Two copies of the protocol.** `InterruptionCommand` / `QuizResultMessage` live in:
    - `study-shield/mobile/src/main/java/com/kaushalya/interrupter/data/Models.kt`
    - `study-shield/tv/src/main/java/com/kaushalya/interrupter/InterruptionCommand.kt`

@@ -26,7 +26,7 @@ Source: `diagrams/mobile-tv-component.puml` (rendered with PlantUML + C4-PlantUM
 ## TV app
 
 - Plays content; shows quizzes during ad breaks.
-- Runs the quiz and returns `QuizResultMessage` to the mobile's callback port.
+- Runs the quiz and returns `QuizResultMessage`, including the optional `missedQuestions` list, to the mobile's callback port.
 - `checkSavedLock()` must not replay a stale `saved_command` with an old account's
   `kar`/`mobileIp`/callback fields.
 
@@ -34,6 +34,25 @@ Source: `diagrams/mobile-tv-component.puml` (rendered with PlantUML + C4-PlantUM
 
 Both mobile and TV keep their **own** `InterruptionCommand` / `QuizResultMessage` copies.
 Any new field (e.g. `kidName`) must be added to BOTH or result attribution breaks.
+
+## Missed questions in QuizResultMessage
+
+Added by [FEAT-1798759301001](../backlog/implemented/FEAT-1798759301001.md) in [study-shield pull request #10](https://github.com/krushnatkhawale/study-shield/pull/10). Both copies of `QuizResultMessage`, in `mobile/src/main/java/com/kaushalya/interrupter/data/Models.kt` and `tv/src/main/java/com/kaushalya/interrupter/InterruptionCommand.kt`, have the optional trailing field `missedQuestions`. `kidName` and `InterruptionCommand` are unchanged.
+
+Each entry contains:
+
+| Field | Meaning |
+|---|---|
+| `questionNumber` | Number of the missed question |
+| `question` | Question text, at most 300 Unicode code points |
+| `childAnswer` | The child's answer, at most 150 Unicode code points |
+| `correctAnswer` | The correct answer, at most 150 Unicode code points |
+
+- The list has at most 20 entries, in quiz order, and the whole serialized list is at most 32 KiB.
+- A non-empty list shows the missed questions. An empty list means nothing was missed. Null or an absent field means the details are unavailable, for example with an older TV or an older stored result.
+- The Room migration from 15 to 16 adds the nullable `missedQuestionsJson` TEXT column to the mobile `quiz_results` table. Existing results are kept.
+- Mobile Result Details lists the missed questions with both answers, or shows a sentence when nothing was missed or when the details are unavailable.
+- The details stay on the phone and are not sent to the backend. The TV shows nothing new.
 
 ## Build
 
