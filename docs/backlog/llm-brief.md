@@ -83,7 +83,7 @@ D. Verify with the file's testing section.
 E. Update study-shield/docs/SCREEN_FLOWS_MOBILE.md and/or SCREEN_FLOWS_TV.md if the UI changed.
 F. Do not move the markdown file to implemented/ or rejected/. Do not set review. Do not edit index.md or this brief.
 G. Optional: set status to In Progress on that one feature file, in its own study-shield-docs commit on `FEAT-<id>-<slug>`, with subject `FEAT-<id>: <feature name>`. Skip this if you are not committing docs.
-H. Open the pull request. Do not merge it unless the person who invoked you asks.
+H. In `study-shield`, once the verified `FEAT-<id>-<slug>` branch is pushed and the fast gate passes, the `open-pull-request` workflow job opens the pull request titled `FEAT-<id>: <feature name>`; the developer agent does not open it. If a pull request already exists, the job skips. Add the test results and visual evidence to that pull request. In the other repositories, which have no such workflow yet, open the pull request as before. Do not merge it unless the person who invoked you asks.
 I. Stop. Do not start another id.
 
 A merged pull request in the last 15 days, whose title or branch contains the FEAT id, is what moves the file later. You do not move it yourself.
@@ -95,7 +95,8 @@ If verify fails, stop and report what shipped and what is left. Do not mark the 
 
 | Who | What they change |
 |-----|------------------|
-| Developer agent | Code, tests, screen-flow notes, and a pull request titled `FEAT-<id>: <feature name>` from branch `FEAT-<id>-<slug>`. |
+| Developer agent | Code, tests, and screen-flow notes on branch `FEAT-<id>-<slug>` with commit subject `FEAT-<id>: <feature name>`, and the test results and visual evidence on the pull request. |
+| `study-shield` CI, `open-pull-request` job | Opens the pull request to `main`, titled `FEAT-<id>: <feature name>`, after the fast gate passes on a feature-branch push. If a pull request already exists, the job skips. In other repositories, the pull request is still opened as before. |
 | Friday backlog job | After that pull request is merged, moves the file from `current/` to `implemented/` and sets `status: Implemented`. |
 | A human | Sets `review: Reject` to take a file out of the queue. |
 

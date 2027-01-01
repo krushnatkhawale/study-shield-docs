@@ -52,4 +52,6 @@ Also implemented: [FEAT-1798401065229](implemented/FEAT-1798401065229.md), Recor
 
 Also implemented: [FEAT-1798743398176](implemented/FEAT-1798743398176.md), Parent sign-in keeps the parent name and startup auth tests match decisions, merged in [study-shield pull request #8](https://github.com/krushnatkhawale/study-shield/pull/8).
 
+Also implemented: [FEAT-1798756621511](implemented/FEAT-1798756621511.md), Open the pull request automatically after the fast gate passes, merged in [study-shield pull request #9](https://github.com/krushnatkhawale/study-shield/pull/9).
+
 Pairing by room code and the three-step first-run stepper stay in `rejected/`.

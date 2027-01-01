@@ -37,7 +37,7 @@ A developer agent does not start work until the brief is approved. It does not m
    - Do not implement a rejected feature.
 3. **Cross-repo impact.** For each StudyShield repo, say whether it changes, and name the contract that ties it to the others. Note any Open-School integration point without scheduling Open-School work. For each change, also identify which other StudyShield components, apps, or repos are impacted, including callers of the changed behavior, and say whether tests cover that impacted part. A test in the changed repo does not by itself show that an impacted app is covered.
 4. **Feature brief.** Write one `FEAT-<id>` file in the existing format: user story, components, technical context, acceptance with a success case and a failure case, API or data contract impact, and testing requirements. Add the sections below for testing evidence and release impact. Krushnat reviews the brief before implementation.
-5. **Delivery.** Each affected code repo gets a branch `FEAT-<id>-<slug>` and a pull request titled `FEAT-<id>: <feature name>`. Docs changes for the same feature use the same branch name and commit subject. Pull requests stay open until Krushnat asks to merge.
+5. **Delivery.** Each affected code repo gets a branch `FEAT-<id>-<slug>` and a pull request titled `FEAT-<id>: <feature name>`. Docs changes for the same feature use the same branch name and commit subject. Pull requests stay open until Krushnat asks to merge. In `study-shield`, the workflow opens the pull request automatically; see [Automatic pull requests](#automatic-pull-requests).
 6. **Test and evidence.** See below. A feature is not ready for review without test results and evidence.
 7. **Review.** The orchestrator checks each pull request against the brief, the invariants, the tests, and the evidence. The review also names the other StudyShield components, apps, or repos impacted by the change, and whether tests cover that impacted part. Gaps go back to the developer agent.
 8. **Close the loop.** After merge, the Friday backlog job moves the feature from `current/` to `implemented/`. The orchestrator checks that the docs match what shipped.
@@ -45,6 +45,22 @@ A developer agent does not start work until the brief is approved. It does not m
    - Docs changes for that story use the same branch name and commit subject, `FEAT-<id>-<slug>` and `FEAT-<id>: <feature name>`, and are opened as a pull request. They are not merged until Krushnat asks.
    - The documentation pull request description links every relevant pull request for that story, including the code pull requests.
    - A story is not closed while those documentation updates are only local.
+
+## Automatic pull requests
+
+On 2026-12-31 at 23:31 IST, Krushnat decided that the pull request opens automatically after the fast gate passes on a feature-branch push. The heavy gate then runs on the pull request. This was delivered by [FEAT-1798756621511](../backlog/implemented/FEAT-1798756621511.md) in [study-shield pull request #9](https://github.com/krushnatkhawale/study-shield/pull/9).
+
+- **Scope is `study-shield` only.** The `open-pull-request` job opens a pull request to `main` for a `FEAT-<id>-<slug>` branch. If an open pull request already exists, the job skips.
+- **Token and repository setting.** The job uses `GITHUB_TOKEN`, with the repository setting "Allow GitHub Actions to create and approve pull requests" turned on.
+- **Approval of runs.** Workflow runs on a pull request created with `GITHUB_TOKEN` wait for approval. Krushnat accepts manually approving the pull-request workflow runs. After approval, the heavy gate, coverage check, and screen evidence report run.
+- The workflow never merges, approves, or pushes. Add test results and visual evidence to the pull request before review. Merging stays with Krushnat.
+
+| Repository | "Allow GitHub Actions to create and approve pull requests" | Automatic pull request workflow |
+|---|---|---|
+| `study-shield` | On | Yes, `open-pull-request` |
+| `study-shield-backend` | On | None yet |
+| `study-shield-backend-admin` | On | None yet |
+| `study-shield-docs` | Off | None |
 
 ## Stories page and stories context
 
