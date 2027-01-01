@@ -19,8 +19,8 @@ Source: `diagrams/container.puml` (rendered with PlantUML + C4-PlantUML via `./s
 | Edge | Transport | Direction | Payload |
 |------|-----------|-----------|---------|
 | Mobile ↔ Backend | **HTTPS REST** (Retrofit, `onrender.com`) | two-way | auth, kid profiles, quiz bundles, pushed results, feedback |
-| Mobile → TV | **LAN TCP** to TV's own `ServerSocket(8888)` | one-way | `InterruptionCommand` (with `mobileIp` + `resultCallbackPort`) |
-| TV → Mobile | **LAN TCP** to the mobile's `callbackPort` | one-way | `QuizResultMessage` (score, kidName, optional `missedQuestions`) |
+| Mobile → TV | **LAN TCP** to TV's own `ServerSocket(8888)` | one-way | `InterruptionCommand` (with `mobileIp` + `resultCallbackPort`, optional `heldResultPort`) |
+| TV → Mobile | **LAN TCP** to the mobile's `callbackPort`, or to `heldResultPort` for results the TV held | one-way | `QuizResultMessage` (score, kidName, optional `missedQuestions`) |
 | Backend → DB | **JDBC / HikariCP** | two-way | SQL over rows in module schemas |
 
 > For the internals of the backend container see the
@@ -39,6 +39,7 @@ Source: `diagrams/container.puml` (rendered with PlantUML + C4-PlantUML via `./s
   number, question, child's answer, and correct answer for each missed question. Mobile stores
   it locally and shows it on Result Details. This list is not sent to the backend. `kidName`
   is unchanged. See [missed questions in QuizResultMessage](mobile-tv.md#missed-questions-in-quizresultmessage).
+- FEAT-1798759301002: commands from the mobile can also carry an optional `heldResultPort`. When the TV cannot deliver a `QuizResultMessage` (the phone is not listening, or the quiz was replayed after a TV restart without a callback), it keeps the exact result line on the TV. It holds at most 3 results, dropping the oldest when a 4th is held, and none older than 30 days; a result exactly 30 days old is kept. When a command with `heldResultPort` arrives, the TV opens one connection to that command's `mobileIp:heldResultPort` and sends the held results, oldest first, one JSON line each. The TV never retries on its own and runs no timer or scheduled work. The mobile stores each held result under its own `kidName`, and skips one that matches a stored result on `completedAt`, child, content, score, and total. `QuizResultMessage` and `kidName` are unchanged.
 - The mobile is the only app that reaches the backend; it is therefore the sync point for
   quiz content (read via `POST /api/v1/quiz-bundles`) and results. Parent sessions do not write the question bank, and the backend allows question writes only for admins.
 - Result attribution is keyed by `kidName` so results stay correct across account switches

@@ -54,6 +54,18 @@ Each entry contains:
 - Mobile Result Details lists the missed questions with both answers, or shows a sentence when nothing was missed or when the details are unavailable.
 - The details stay on the phone and are not sent to the backend. The TV shows nothing new.
 
+## Held quiz results
+
+Added by FEAT-1798759301002, "A finished quiz result is not lost when the phone is not listening".
+
+- Both copies of `InterruptionCommand` gain the optional trailing field `heldResultPort: Int? = null`: the port on the mobile that accepts results the TV held. `QuizResultMessage`, including `kidName` and `missedQuestions`, is unchanged. An older TV ignores the field, and an older phone never sends it.
+- Mobile starts one held-result listener on a random port and keeps it while the app process lives. `sendCommand` and `probeTtsLanguages` add `heldResultPort`. When the app comes to the foreground, and when the network returns while the app is open, mobile sends one `TTS_CAP_CHECK` with `mobileIp` and `heldResultPort`, and no `resultCallbackPort`, to `lastTvIp` if known.
+- TV `QuizResultsScreen` builds the result as before. If there is no callback, or the connect (3-second timeout) or write fails, it stores the serialized line in `SharedPreferences` file `held_results`. A successful send stores nothing.
+- Limits: at most 3 held results; a 4th drops the oldest. A result older than 30 days is dropped; one exactly 30 days old is kept. Limits are checked only when a result is held or a phone connects. No timers.
+- When the TV receives a command with `heldResultPort > 0` and a non-blank `mobileIp`, and results are held, it connects once to that command's `mobileIp:heldResultPort`, writes each held line oldest first, and clears them only if all writes succeed. Stored callback addresses are never used. A malformed stored list is treated as empty.
+- Mobile reads lines until the TV closes, saves each under its own `kidName` with its missed questions, and skips a result that matches a stored row on `completedAt`, `childName`, `contentName`, `score`, and `totalQuestions`. A malformed line is skipped. No Room migration; the database stays at version 16.
+- A held result goes to whichever phone connects with `heldResultPort`, which is treated as the family's phone, the same trust the LAN already uses.
+
 ## Build
 
 ```bash
