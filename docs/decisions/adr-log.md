@@ -103,3 +103,13 @@ the same console can manage both environments and cross-check them side by side.
 
 **Details:** [Per-repo: backend](../per-repo/backend.md) ·
 [Per-repo: admin](../per-repo/admin.md).
+
+---
+
+## 2027-01-01 — Finished quiz results are held on the TV until the phone next connects
+
+**Decision:** When the TV cannot deliver a finished quiz result, it keeps it (at most 3 results, none older than 30 days, checked only when a result is held or a phone connects) and sends it, once, to the phone the next time that phone connects with the new optional `heldResultPort` on `InterruptionCommand`. The phone collects held results when the parent reopens the app or the network returns while the app is open, and stores each result once under its own `kidName`. The TV does no background retrying.
+
+**Why:** The phone's result listener lives only in the app process and at the address fixed when the quiz was sent, so a result was lost when the app was killed, the phone left the network, or the TV restarted during the quiz. Krushnat chose that the TV keeps an unsent result and resends it only when the phone next connects, keeping the TV light. The hold limit was changed from the brief's proposal (5 results, 7 days) to 3 results and 30 days by the product owner on 2027-01-01.
+
+**Story:** FEAT-1798759301002.
